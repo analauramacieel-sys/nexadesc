@@ -1,0 +1,18 @@
+const express = require('express');
+const fs = require('node:fs');
+const path = require('node:path');
+const { randomUUID } = require('node:crypto');
+const app = express();
+const file = process.env.DATA_FILE || path.join(__dirname,'data','chamados.json');
+fs.mkdirSync(path.dirname(file), {recursive:true});
+if (!fs.existsSync(file)) fs.writeFileSync(file,'[]');
+const read = () => JSON.parse(fs.readFileSync(file,'utf8'));
+const save = rows => {fs.writeFileSync(file+'.tmp',JSON.stringify(rows,null,2));fs.renameSync(file+'.tmp',file);};
+app.use(express.json({limit:'16kb'}));
+app.use(express.static(path.join(__dirname,'public')));
+app.get('/api/health',(_,res)=>res.json({status:'ok'}));
+app.get('/api/chamados',(_,res)=>res.json(read()));
+app.post('/api/chamados',(req,res)=>{const {titulo,descricao,prioridade}=req.body||{};if(typeof titulo!=='string'||!titulo.trim()||titulo.length>120||typeof descricao!=='string'||!descricao.trim()||descricao.length>1000||!['Baixa','Média','Alta'].includes(prioridade))return res.status(400).json({erro:'Dados inválidos'});const rows=read();const item={id:randomUUID(),titulo:titulo.trim(),descricao:descricao.trim(),prioridade,status:'Aberto',criadoEm:new Date().toISOString()};rows.unshift(item);save(rows);res.status(201).json(item);});
+app.patch('/api/chamados/:id',(req,res)=>{const rows=read();const item=rows.find(x=>x.id===req.params.id);if(!item)return res.sendStatus(404);if(!['Aberto','Em atendimento','Resolvido'].includes(req.body?.status))return res.sendStatus(400);item.status=req.body.status;save(rows);res.json(item);});
+app.delete('/api/chamados/:id',(req,res)=>{const rows=read();if(!rows.some(x=>x.id===req.params.id))return res.sendStatus(404);save(rows.filter(x=>x.id!==req.params.id));res.sendStatus(204);});
+app.listen(process.env.PORT||3000,'0.0.0.0',()=>console.log('HelpDesk iniciado'));
