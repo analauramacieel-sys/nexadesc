@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b36">
+  <meta name="description" content="NexaDesk — central de gerenciamento de chamados técnicos.">
+  <title>NexaDesk | Central de suporte</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="NexaDesk início"><span class="brand-mark">N</span><span>NexaDesk<small> CENTRAL DE SUPORTE</small></span></a>
+    <span class="topbar-note"><i></i> Sistema de chamados técnicos</span>
+  </header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">PAINEL DE ATENDIMENTO</p><h1>Gerenciamento de chamados</h1><p class="subtitle">Organize solicitações, acompanhe prioridades e mantenha tudo em andamento.</p></div><span class="intro-tag">HELPDESK · TI</span></section>
+    <section id="stats" class="stats" aria-label="Indicadores do painel"></section>
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">NOVA SOLICITAÇÃO</p><h2>Abrir chamado</h2></div><span class="step">01 / CADASTRO</span></div>
+      <form id="form">
+        <label>Título do chamado<input name="titulo" required maxlength="120" placeholder="Ex.: Computador não liga"></label>
+        <label>Descrição<textarea name="descricao" required maxlength="1000" placeholder="Descreva o problema e as informações importantes..."></textarea></label>
+        <div class="form-footer"><label class="priority-field">Prioridade<select name="prioridade"><option>Baixa</option><option selected>Média</option><option>Alta</option></select></label><button class="primary" type="submit">Registrar chamado <span>→</span></button></div>
+      </form>
+    </section>
+    <section class="panel tickets-panel">
+      <div class="section-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Chamados registrados</h2></div><span class="step">02 / GESTÃO</span></div>
+      <p id="message" role="status" aria-live="polite"></p><div id="list"></div>
+    </section>
+    <footer> NEXADESK <span>•</span> Projeto acadêmico de implantação web</footer>
+  </main>
+</body>
+</html>
